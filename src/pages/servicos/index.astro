@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Passos from '../../components/Passos.astro';
+import ChamadaFinal from '../../components/ChamadaFinal.astro';
+import site from '../../data/site.json';
+const categorias = (await getCollection('categorias')).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+<Base title={`Serviços de filmagem aérea com drone no ${site.regiao}`} description={`Filmagem e fotografia aérea com drone e FPV no ${site.regiao}: imóveis, eventos, mineração, turismo e publicidade.`}>
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Serviços</span>
+      <h1>Filmagem aérea para cada tipo de projeto</h1>
+      <p class="lead">Atendimento no {site.regiao} e em outras regiões, com deslocamento combinado no orçamento.</p>
+      <div class="lista">
+        {categorias.map((c, i) => (
+          <a class={`card serv ${i % 2 ? 'serv--inv' : ''}`} href={`/servicos/${c.id}/`}>
+            <Image src={c.data.foto} alt="" widths={[500, 900]} sizes="(max-width: 760px) 100vw, 560px" />
+            <div class="serv__txt">
+              <h2>{c.data.nome}</h2>
+              <p class="muted">{c.data.descricao}</p>
+              <span class="tag">Ver detalhes →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt"><div class="wrap"><span class="eyebrow">Como funciona</span><h2>Do primeiro contato à entrega</h2><div style="margin-top:2rem"><Passos /></div></div></section>
+  <ChamadaFinal />
+</Base>
+<style>
+  .lista { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+  .serv { display: grid; grid-template-columns: 1fr 1fr; text-decoration: none; }
+  .serv :global(img) { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16/10; }
+  .serv__txt { padding: clamp(1.25rem, 3vw, 2.5rem); align-self: center; }
+  .serv--inv :global(img) { order: 2; }
+  @media (max-width: 760px) { .serv { grid-template-columns: 1fr; } .serv--inv :global(img) { order: 0; } }
+</style>

@@ -1,0 +1,46 @@
+---
+// Mostra a capa com botão de play; o player do YouTube ou Vimeo só carrega no clique.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { lerVideo } from '../lib/util';
+interface Props { url?: string; titulo: string; capa: ImageMetadata; capaAlt?: string; }
+const { url, titulo, capa, capaAlt = '' } = Astro.props;
+const v = lerVideo(url);
+const embed = v
+  ? v.tipo === 'youtube'
+    ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1`
+    : `https://player.vimeo.com/video/${v.id}?autoplay=1&dnt=1`
+  : '';
+const link = v ? (v.tipo === 'youtube' ? `https://www.youtube.com/watch?v=${v.id}` : `https://vimeo.com/${v.id}`) : '';
+---
+{v ? (
+  <div class="fachada" data-embed={embed}>
+    <Image src={capa} alt={capaAlt} widths={[640, 960, 1280, 1600]} sizes="(max-width: 1200px) 100vw, 1200px" class="fachada__img" />
+    <button type="button" class="fachada__play" aria-label={`Assistir: ${titulo}`}>
+      <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="2"/><path d="M26 20l20 12-20 12z" fill="#fff"/></svg>
+    </button>
+    <noscript><a href={link}>Assistir no {v.tipo === 'youtube' ? 'YouTube' : 'Vimeo'}</a></noscript>
+  </div>
+) : (
+  <Image src={capa} alt={capaAlt} widths={[640, 960, 1280, 1600]} sizes="(max-width: 1200px) 100vw, 1200px" class="fachada__img fachada__img--so" />
+)}
+<script>
+  document.querySelectorAll<HTMLElement>('.fachada').forEach((el) => {
+    el.querySelector('button')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = el.dataset.embed!;
+      f.title = el.querySelector('button')?.getAttribute('aria-label') ?? 'Vídeo';
+      f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      f.allowFullscreen = true;
+      el.replaceChildren(f);
+    }, { once: true });
+  });
+</script>
+<style>
+  .fachada { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; }
+  .fachada :global(.fachada__img) { width: 100%; height: 100%; object-fit: cover; }
+  :global(.fachada__img--so) { border-radius: var(--radius); aspect-ratio: 16/9; object-fit: cover; width: 100%; }
+  .fachada__play { position: absolute; inset: 0; display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; }
+  .fachada__play:hover svg circle { fill: var(--accent); }
+  .fachada :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>

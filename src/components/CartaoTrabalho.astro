@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { trabalho: CollectionEntry<'trabalhos'>; nomes: Record<string, string>; }
+const { trabalho, nomes } = Astro.props;
+const t = trabalho.data;
+---
+<article class="card trabalho" data-categorias={t.categorias.join(' ')}>
+  <a href={`/trabalhos/${trabalho.id}/`} class="trabalho__link">
+    <div class="trabalho__img">
+      <Image src={t.capa} alt={t.capaAlt} widths={[400, 640, 900]} sizes="(max-width: 700px) 100vw, 400px" />
+      {t.video && <span class="trabalho__video">▶ Vídeo</span>}
+    </div>
+    <div class="trabalho__txt">
+      <span class="tag">{t.categorias.map((c) => nomes[c] ?? c).join(' · ')}</span>
+      {t.exemplo && <span class="badge-exemplo">EXEMPLO</span>}
+      <h3>{t.titulo}</h3>
+      <p class="muted">{t.resumo}</p>
+      <p class="muted pequeno">{t.cidade}</p>
+    </div>
+  </a>
+</article>
+<style>
+  .trabalho__link { text-decoration: none; display: block; height: 100%; }
+  .trabalho__img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
+  .trabalho__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .trabalho:hover .trabalho__img :global(img) { transform: scale(1.04); }
+  .trabalho__video { position: absolute; left: .75rem; bottom: .75rem; background: rgba(0,0,0,.65); padding: .2rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+  .trabalho__txt { padding: 1.1rem 1.2rem 1.3rem; }
+  .trabalho__txt h3 { margin: .35rem 0 .4rem; }
+  .trabalho__txt p { margin: 0 0 .3rem; }
+  .pequeno { font-size: .85rem; }
+  .badge-exemplo { margin-left: .5rem; }
+</style>

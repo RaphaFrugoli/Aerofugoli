@@ -1,0 +1,133 @@
+# Configuração do painel Pages CMS (https://pagescms.org).
+# Entre em app.pagescms.org com a conta do GitHub dona deste repositório e abra o Aerofugoli.
+
+media:
+  - name: trabalhos
+    label: Fotos dos trabalhos
+    input: src/assets/trabalhos
+    output: ../../assets/trabalhos
+    extensions: [jpg, jpeg, png, webp, avif]
+  - name: categorias
+    label: Fotos das categorias
+    input: src/assets/categorias
+    output: ../../assets/categorias
+    extensions: [jpg, jpeg, png, webp, avif]
+  - name: site
+    label: Imagem e vídeo de abertura
+    input: public/media
+    output: /media
+    extensions: [jpg, jpeg, webp, mp4, webm]
+
+content:
+  - name: trabalhos
+    label: Trabalhos
+    type: collection
+    path: src/content/trabalhos
+    filename: '{primary}.md'
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: resumo, label: Resumo (uma frase), type: text }
+      - name: categorias
+        label: Tipo de trabalho
+        type: select
+        required: true
+        options:
+          multiple: true
+          values:
+            - { value: imoveis, label: Imóveis e arquitetura }
+            - { value: eventos, label: Eventos e casamentos }
+            - { value: mineracao-industrial, label: Mineração e industrial }
+            - { value: fpv, label: FPV }
+            - { value: turismo, label: Turismo e paisagem }
+            - { value: publicidade, label: Publicidade e marcas }
+      - { name: cliente, label: Cliente (deixe vazio se for confidencial), type: string }
+      - { name: cidade, label: Cidade ou local, type: string, required: true }
+      - { name: data, label: Data, type: date, required: true }
+      - name: capa
+        label: Foto de capa
+        type: image
+        required: true
+        options: { media: trabalhos, maxsize: 8MB }
+      - { name: capaAlt, label: Descrição da capa (para Google e acessibilidade), type: string }
+      - { name: video, label: Link do vídeo (YouTube ou Vimeo), type: string }
+      - name: galeria
+        label: Galeria de fotos
+        type: image
+        options: { media: trabalhos, multiple: { max: 30 }, maxsize: 8MB }
+      - { name: equipamento, label: Equipamento usado, type: string }
+      - { name: destaque, label: Mostrar na página inicial, type: boolean, default: false }
+      - { name: ordem, label: Ordem (menor aparece primeiro), type: number, default: 0 }
+      - { name: exemplo, label: É um trabalho de exemplo, type: boolean, default: false }
+      - { name: body, label: Texto do trabalho (desafio, solução, resultado), type: rich-text }
+
+  - name: categorias
+    label: Categorias de serviço
+    type: collection
+    path: src/content/categorias
+    filename: '{primary}.md'
+    fields:
+      - { name: nome, label: Nome, type: string, required: true }
+      - { name: chamada, label: Frase de chamada, type: string, required: true }
+      - { name: descricao, label: Descrição, type: text, required: true }
+      - name: foto
+        label: Foto
+        type: image
+        required: true
+        options: { media: categorias, maxsize: 8MB }
+      - { name: paraQuem, label: Para quem é, type: string, list: true }
+      - { name: entregas, label: O que o cliente recebe, type: string, list: true }
+      - name: perguntas
+        label: Perguntas frequentes
+        type: object
+        list: true
+        fields:
+          - { name: pergunta, label: Pergunta, type: string }
+          - { name: resposta, label: Resposta, type: text }
+      - { name: mensagemWhatsApp, label: Mensagem pronta do WhatsApp, type: string, required: true }
+      - { name: ordem, label: Ordem, type: number, default: 0 }
+
+  - name: site
+    label: Configurações do site
+    type: file
+    path: src/data/site.json
+    fields:
+      - { name: nome, label: Nome do site, type: string }
+      - { name: piloto, label: Seu nome, type: string }
+      - { name: slogan, label: Título da página inicial, type: string }
+      - { name: descricao, label: Texto de apresentação, type: text }
+      - { name: regiao, label: Região principal, type: string }
+      - { name: areasAtendidas, label: Regiões atendidas, type: string, list: true }
+      - { name: whatsapp, label: WhatsApp (só números, com 55 e DDD), type: string }
+      - { name: mensagemWhatsApp, label: Mensagem pronta do WhatsApp, type: string }
+      - { name: email, label: E-mail, type: string }
+      - { name: instagram, label: Instagram (sem @), type: string }
+      - { name: tiktok, label: TikTok (sem @), type: string }
+      - name: heroImagem
+        label: Imagem de abertura (1920x1080)
+        type: image
+        options: { media: site }
+      - name: heroVideoMp4
+        label: Vídeo de abertura MP4 (curto, mudo, até 5 MB)
+        type: file
+        options: { media: site }
+      - name: heroVideoWebm
+        label: Vídeo de abertura WebM (opcional)
+        type: file
+        options: { media: site }
+      - { name: reelUrl, label: Link do reel completo (YouTube ou Vimeo), type: string }
+      - name: numeros
+        label: Faixa de experiência
+        type: object
+        list: true
+        fields:
+          - { name: valor, label: Destaque, type: string }
+          - { name: texto, label: Texto, type: string }
+      - { name: credenciais, label: Registros e seguro (ex. cadastro ANAC), type: string, list: true }
+      - name: depoimentos
+        label: Depoimentos (só com autorização do cliente)
+        type: object
+        list: true
+        fields:
+          - { name: texto, label: Depoimento, type: text }
+          - { name: nome, label: Nome e empresa, type: string }
+      - { name: cursoAtivo, label: Mostrar a página do curso, type: boolean }

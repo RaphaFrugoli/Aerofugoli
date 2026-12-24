@@ -1,0 +1,27 @@
+{
+  "nome": "Frugoli Aero",
+  "piloto": "Raphael Frugoli",
+  "slogan": "Filmagem e fotografia aérea com drone e FPV",
+  "descricao": "Imagens aéreas para imóveis, eventos, indústria e marcas. Mais de 10 anos voando em minas, ambientes internos e externos, agora também com FPV.",
+  "regiao": "Vale do Paraíba (SP)",
+  "areasAtendidas": ["Vale do Paraíba", "Serra da Mantiqueira", "Estado de São Paulo"],
+  "whatsapp": "5512992297324",
+  "mensagemWhatsApp": "Olá, Raphael! Vi seu site e quero um orçamento de filmagem aérea.",
+  "email": "rapha.fr.ch@gmail.com",
+  "instagram": "frugoliphoto",
+  "tiktok": "canal_fpv",
+  "heroVideoMp4": "",
+  "heroVideoWebm": "",
+  "heroImagem": "/media/hero.jpg",
+  "reelUrl": "",
+  "numeros": [
+    { "valor": "10+", "texto": "anos pilotando drones" },
+    { "valor": "Minas", "texto": "operações em mineração e indústria" },
+    { "valor": "Dentro e fora", "texto": "voos em ambientes internos e externos" },
+    { "valor": "FPV", "texto": "planos contínuos e imersivos" }
+  ],
+  "credenciais": [],
+  "clientes": [],
+  "depoimentos": [],
+  "cursoAtivo": false
+}

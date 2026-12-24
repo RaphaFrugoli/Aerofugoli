@@ -1,0 +1,21 @@
+---
+import { whatsappLink } from '../lib/util';
+interface Props { titulo?: string; texto?: string; mensagem?: string; }
+const {
+  titulo = 'Vamos tirar seu projeto do chão?',
+  texto = 'Conte o que você precisa pelo WhatsApp. A resposta vem com as ideias de voo e o orçamento.',
+  mensagem,
+} = Astro.props;
+---
+<section class="section chamada">
+  <div class="wrap chamada__in">
+    <h2>{titulo}</h2>
+    <p class="lead">{texto}</p>
+    <div class="btn-row"><a class="btn btn--primary" href={whatsappLink(mensagem)} target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a></div>
+  </div>
+</section>
+<style>
+  .chamada { background: radial-gradient(ellipse at 70% 0%, rgba(232,163,61,.18), transparent 60%), var(--bg-2); text-align: center; }
+  .chamada__in { display: grid; justify-items: center; }
+  .chamada .lead { margin-inline: auto; }
+</style>

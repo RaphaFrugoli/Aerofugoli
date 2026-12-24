@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import CartaoTrabalho from '../../components/CartaoTrabalho.astro';
+import ChamadaFinal from '../../components/ChamadaFinal.astro';
+import site from '../../data/site.json';
+import { whatsappLink } from '../../lib/util';
+
+export async function getStaticPaths() {
+  const categorias = await getCollection('categorias');
+  return categorias.map((c) => ({ params: { id: c.id }, props: { categoria: c } }));
+}
+const { categoria } = Astro.props;
+const c = categoria.data;
+const todas = await getCollection('categorias');
+const nomes = Object.fromEntries(todas.map((x) => [x.id, x.data.nome]));
+const trabalhos = (await getCollection('trabalhos'))
+  .filter((t) => t.data.categorias.includes(categoria.id as any))
+  .sort((a, b) => a.data.ordem - b.data.ordem || b.data.data.getTime() - a.data.data.getTime());
+---
+<Base title={`${c.nome} com drone no ${site.regiao}`} description={c.descricao} image={c.foto.src}>
+  <section class="topo-cat">
+    <Image src={c.foto} alt="" class="topo-cat__img" widths={[800, 1280, 1920]} sizes="100vw" priority />
+    <div class="topo-cat__veu"></div>
+    <div class="wrap topo-cat__txt">
+      <a href="/servicos/" class="muted voltar">← Todos os serviços</a>
+      <span class="eyebrow">Serviço · {site.regiao}</span>
+      <h1>{c.nome}</h1>
+      <p class="lead">{c.chamada}</p>
+      <div class="btn-row"><a class="btn btn--primary" href={whatsappLink(c.mensagemWhatsApp)} target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid grid--2">
+      <div><h2>Como funciona</h2><p class="muted">{c.descricao}</p></div>
+      <div class="grid" style="gap:2rem">
+        {c.paraQuem.length > 0 && (<div><h3>Para quem é</h3><ul class="list-check">{c.paraQuem.map((p) => <li>{p}</li>)}</ul></div>)}
+        {c.entregas.length > 0 && (<div><h3>O que você recebe</h3><ul class="list-check">{c.entregas.map((p) => <li>{p}</li>)}</ul></div>)}
+      </div>
+    </div>
+  </section>
+  {trabalhos.length > 0 && (
+    <section class="section section--alt"><div class="wrap"><h2>Trabalhos de {c.nome.toLowerCase()}</h2><div class="grid grid--3" style="margin-top:2rem">{trabalhos.map((t) => <CartaoTrabalho trabalho={t} nomes={nomes} />)}</div></div></section>
+  )}
+  {c.perguntas.length > 0 && (
+    <section class="section"><div class="wrap prose"><h2>Perguntas frequentes</h2>{c.perguntas.map((p) => (<details><summary>{p.pergunta}</summary><p>{p.resposta}</p></details>))}</div></section>
+  )}
+  <ChamadaFinal mensagem={c.mensagemWhatsApp} />
+</Base>
+<style>
+  .topo-cat { position: relative; min-height: 70svh; display: grid; align-items: end; overflow: hidden; }
+  .topo-cat :global(.topo-cat__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+  .topo-cat__veu { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,12,.2), var(--bg) 95%); }
+  .topo-cat__txt { position: relative; padding-block: 6rem 3rem; }
+  .voltar { display: inline-block; margin-bottom: 1rem; text-decoration: none; }
+</style>

@@ -1,0 +1,124 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CartaoTrabalho from '../components/CartaoTrabalho.astro';
+import Passos from '../components/Passos.astro';
+import ChamadaFinal from '../components/ChamadaFinal.astro';
+import site from '../data/site.json';
+import { whatsappLink } from '../lib/util';
+
+const categorias = (await getCollection('categorias')).sort((a, b) => a.data.ordem - b.data.ordem);
+const nomes = Object.fromEntries(categorias.map((c) => [c.id, c.data.nome]));
+const destaques = (await getCollection('trabalhos'))
+  .filter((t) => t.data.destaque)
+  .sort((a, b) => a.data.ordem - b.data.ordem || b.data.data.getTime() - a.data.data.getTime())
+  .slice(0, 6);
+const temVideo = Boolean(site.heroVideoMp4 || site.heroVideoWebm);
+---
+<Base title={`${site.slogan} | ${site.nome}`}>
+  <section class="hero">
+    {temVideo ? (
+      <video class="hero__midia" muted loop playsinline preload="none" poster={site.heroImagem} data-hero>
+        {site.heroVideoWebm && <source data-src={site.heroVideoWebm} type="video/webm" />}
+        {site.heroVideoMp4 && <source data-src={site.heroVideoMp4} type="video/mp4" />}
+      </video>
+    ) : (
+      <img class="hero__midia" src={site.heroImagem} alt="" fetchpriority="high" />
+    )}
+    <div class="hero__veu"></div>
+    <div class="wrap hero__txt">
+      <span class="eyebrow">{site.piloto} · {site.regiao}</span>
+      <h1>{site.slogan}</h1>
+      <p class="lead">{site.descricao}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={whatsappLink()} target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+        {site.reelUrl ? (
+          <a class="btn btn--ghost" href={site.reelUrl} target="_blank" rel="noopener">Ver reel completo</a>
+        ) : (
+          <a class="btn btn--ghost" href="/trabalhos/">Ver trabalhos</a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="numeros" aria-label="Experiência">
+    <div class="wrap numeros__in">
+      {site.numeros.map((n) => (<div><strong>{n.valor}</strong><span>{n.texto}</span></div>))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Trabalhos em destaque</span>
+      <h2>Do alto, cada projeto conta uma história</h2>
+      <div class="grid grid--3" style="margin-top:2rem">
+        {destaques.map((t) => <CartaoTrabalho trabalho={t} nomes={nomes} />)}
+      </div>
+      <p style="margin-top:2rem"><a class="btn btn--ghost" href="/trabalhos/">Ver todos os trabalhos</a></p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <span class="eyebrow">Serviços</span>
+      <h2>O que eu filmo</h2>
+      <div class="grid grid--3 cats" style="margin-top:2rem">
+        {categorias.map((c) => (
+          <a class="card cat" href={`/servicos/${c.id}/`}>
+            <Image src={c.data.foto} alt="" widths={[400, 700]} sizes="(max-width: 700px) 100vw, 400px" />
+            <div class="cat__txt"><h3>{c.data.nome}</h3><p class="muted">{c.data.chamada}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Do primeiro contato à entrega</h2>
+      <div style="margin-top:2rem"><Passos /></div>
+    </div>
+  </section>
+
+  {site.depoimentos.length > 0 && (
+    <section class="section section--alt">
+      <div class="wrap">
+        <span class="eyebrow">Depoimentos</span>
+        <div class="grid grid--3">
+          {site.depoimentos.map((d: any) => (<blockquote class="card" style="padding:1.5rem;margin:0"><p>“{d.texto}”</p><footer class="muted">{d.nome}</footer></blockquote>))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <ChamadaFinal />
+</Base>
+
+<script>
+  const v = document.querySelector<HTMLVideoElement>('video[data-hero]');
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const economia = (navigator as any).connection?.saveData;
+  if (v && !calmo && !economia) {
+    v.querySelectorAll<HTMLSourceElement>('source').forEach((s) => { s.src = s.dataset.src ?? ''; });
+    v.load();
+    v.play().catch(() => {});
+  }
+</script>
+
+<style>
+  .hero { position: relative; min-height: min(92svh, 820px); display: grid; align-items: end; overflow: hidden; }
+  .hero__midia { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero__veu { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,12,.15) 0%, rgba(11,11,12,.55) 55%, var(--bg) 100%); }
+  .hero__txt { position: relative; padding-block: 6rem 4rem; }
+  .hero__txt h1 { max-width: 14ch; }
+  .numeros { border-block: 1px solid var(--line); background: var(--bg-2); }
+  .numeros__in { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1rem; padding-block: 1.75rem; }
+  .numeros strong { display: block; font-size: 1.6rem; color: var(--accent); line-height: 1.1; }
+  .numeros span { color: var(--muted); font-size: .95rem; }
+  .cat { text-decoration: none; display: block; }
+  .cat :global(img) { aspect-ratio: 16/10; object-fit: cover; width: 100%; }
+  .cat__txt { padding: 1.1rem 1.2rem 1.3rem; }
+  .cat__txt p { margin: 0; }
+</style>
