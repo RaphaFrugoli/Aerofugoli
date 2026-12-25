@@ -22,50 +22,58 @@
 </head>
 <body>
 <header class="topo">
-  <a class="marca" href="#inicio">Frugoli Aero</a>
+  <a class="marca" href="#inicio">Raphael Frugoli<span>Piloto e instrutor de drones</span></a>
   <nav aria-label="Principal"><a href="#trabalhos">Trabalhos</a><a href="#treinamentos">Treinamentos</a><a href="#contato">Contato</a></nav>
-  <a class="orcar" href="https://wa.me/5512992297324?text=Ol%C3%A1%2C%20Raphael.%20Vi%20o%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20filmagem%20com%20drone.">Orçamento</a>
+  <a class="botao cheio" href="https://wa.me/5512992297324?text=Ol%C3%A1%2C%20Raphael.%20Vi%20o%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20filmagem%20com%20drone.">Orçamento</a>
 </header>
 <main>
-<section class="abertura cena" id="inicio">
-    <picture><source media="(max-width: 799px) and (orientation: portrait)" srcset="fotos/subida-abertura-v.webp"><img src="fotos/subida-abertura-h.webp" fetchpriority="high" decoding="async" alt="Imagem aérea de evento noturno"></picture>
-    <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-h="videos/previa-abertura-h.mp4" data-v="videos/previa-abertura-v.mp4"></video>
-    <div class="dentro">
-      <div><h1>Raphael Frugoli</h1><p class="cargo">Piloto e instrutor de drones</p></div>
-      <div class="acoes">
-        <a class="botao cheio" href="https://wa.me/5512992297324?text=Ol%C3%A1%2C%20Raphael.%20Vi%20o%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20filmagem%20com%20drone.">Solicitar orçamento</a>
-        <button type="button" class="botao toca" data-filme="apresentacao">Assistir à apresentação</button>
-      </div>
+<section id="inicio">
+  <div class="filme abertura">
+    <div class="janela">
+      <picture><source media="(max-width: 799px) and (orientation: portrait)" srcset="fotos/capa-abertura-p.webp"><img src="fotos/capa-abertura-g.webp" fetchpriority="high" decoding="async" alt="Raphael Frugoli, apresentação em vídeo"></picture>
+      <video muted loop playsinline preload="none" tabindex="-1" data-g="videos/toca-abertura-g.mp4" data-p="videos/toca-abertura-p.mp4"></video>
+      <button type="button" class="tocar" aria-label="Tocar o vídeo"></button>
+      <div class="controles"><button type="button" class="som" aria-label="Ativar o som" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ondas" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="mudo" d="m16 9.5 5 5m0-5-5 5"/></svg><span>Ativar som</span></button><button type="button" class="cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="linha"></div>
     </div>
+  </div>
 </section>
-<section class="sobre" id="trabalhos">
-  <p>Filmagem aérea com drone para empresas, obras e eventos. Mais de 10 anos de experiência, com operações em mina, ambientes internos e externos.</p>
+<section class="intro" id="trabalhos">
+  <h1>Filmagem aérea com drone</h1>
+  <p class="texto">Para empresas, obras e eventos. Mais de 10 anos de experiência, com operações em mina, ambientes internos e externos.</p>
+  <a class="botao cheio" href="https://wa.me/5512992297324?text=Ol%C3%A1%2C%20Raphael.%20Vi%20o%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20filmagem%20com%20drone.">Solicitar orçamento</a>
   <ul class="areas"><li><a href="#expresso">Indústria e logística</a></li><li><a href="#ferrovia">Obras e ferrovia</a></li><li><a href="#predio">Arquitetura</a></li><li><a href="#trem">Eventos noturnos</a></li><li><a href="#treinamentos">Treinamentos e capacitação</a></li></ul>
 </section>
 
 <section class="trabalho" id="expresso">
-  <div class="cena">
-    <picture><source media="(max-width: 799px) and (orientation: portrait)" srcset="fotos/subida-expresso-m.webp"><img src="fotos/subida-expresso-h.webp" loading="lazy" decoding="async" alt="Indústria e logística, imagem aérea"></picture>
-    <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-h="videos/previa-expresso-h.mp4" data-v="videos/previa-expresso-m.mp4"></video>
-    <div class="dentro">
-      <h2>Indústria e logística</h2>
-      <div class="acoes"><button type="button" class="botao toca" data-filme="expresso">Assistir ao vídeo</button></div>
+  <h2>Indústria e logística</h2>
+  <div class="filme">
+    <canvas class="luz" width="32" height="18" aria-hidden="true"></canvas>
+    <div class="janela">
+      <picture><source media="(max-width: 799px)" srcset="fotos/capa-expresso-p.webp"><img src="fotos/capa-expresso-g.webp" loading="lazy" decoding="async" alt="Indústria e logística, imagem aérea"></picture>
+      <video muted loop playsinline preload="none" tabindex="-1" data-g="videos/toca-expresso-g.mp4" data-p="videos/toca-expresso-p.mp4"></video>
+      <button type="button" class="tocar" aria-label="Tocar o vídeo"></button>
+      <div class="controles"><button type="button" class="som" aria-label="Ativar o som" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ondas" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="mudo" d="m16 9.5 5 5m0-5-5 5"/></svg><span>Ativar som</span></button><button type="button" class="cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="linha"></div>
     </div>
   </div>
   <ul class="fotos">
+    <li><button type="button" aria-label="Ampliar foto"><img src="fotos/foto-expresso-3.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Indústria e logística, foto aérea 3 de 3"></button></li>
     <li><button type="button" aria-label="Ampliar foto"><img src="fotos/foto-expresso-1.webp" width="2200" height="1467" loading="lazy" decoding="async" alt="Indústria e logística, foto aérea 1 de 3"></button></li>
     <li><button type="button" aria-label="Ampliar foto"><img src="fotos/foto-expresso-2.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Indústria e logística, foto aérea 2 de 3"></button></li>
-    <li><button type="button" aria-label="Ampliar foto"><img src="fotos/foto-expresso-3.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Indústria e logística, foto aérea 3 de 3"></button></li>
   </ul>
 </section>
 
 <section class="trabalho" id="ferrovia">
-  <div class="cena">
-    <picture><source media="(max-width: 799px) and (orientation: portrait)" srcset="fotos/subida-ferrovia-m.webp"><img src="fotos/subida-ferrovia-h.webp" loading="lazy" decoding="async" alt="Obras e ferrovia, imagem aérea"></picture>
-    <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-h="videos/previa-ferrovia-h.mp4" data-v="videos/previa-ferrovia-m.mp4"></video>
-    <div class="dentro">
-      <h2>Obras e ferrovia</h2>
-      <div class="acoes"><button type="button" class="botao toca" data-filme="ferrovia">Assistir ao vídeo</button></div>
+  <h2>Obras e ferrovia</h2>
+  <div class="filme">
+    <canvas class="luz" width="32" height="18" aria-hidden="true"></canvas>
+    <div class="janela">
+      <picture><source media="(max-width: 799px)" srcset="fotos/capa-ferrovia-p.webp"><img src="fotos/capa-ferrovia-g.webp" loading="lazy" decoding="async" alt="Obras e ferrovia, imagem aérea"></picture>
+      <video muted loop playsinline preload="none" tabindex="-1" data-g="videos/toca-ferrovia-g.mp4" data-p="videos/toca-ferrovia-p.mp4"></video>
+      <button type="button" class="tocar" aria-label="Tocar o vídeo"></button>
+      <div class="controles"><button type="button" class="som" aria-label="Ativar o som" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ondas" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="mudo" d="m16 9.5 5 5m0-5-5 5"/></svg><span>Ativar som</span></button><button type="button" class="cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="linha"></div>
     </div>
   </div>
   <ul class="fotos">
@@ -76,28 +84,34 @@
 </section>
 
 <section class="trabalho" id="predio">
-  <div class="cena">
-    <picture><source media="(max-width: 799px) and (orientation: portrait)" srcset="fotos/subida-predio-m.webp"><img src="fotos/subida-predio-h.webp" loading="lazy" decoding="async" alt="Arquitetura, imagem aérea"></picture>
-    <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-h="videos/previa-predio-h.mp4" data-v="videos/previa-predio-m.mp4"></video>
-    <div class="dentro">
-      <h2>Arquitetura</h2>
-      <div class="acoes"><button type="button" class="botao toca" data-filme="predio">Assistir ao vídeo</button></div>
+  <h2>Arquitetura</h2>
+  <div class="filme">
+    <canvas class="luz" width="32" height="18" aria-hidden="true"></canvas>
+    <div class="janela">
+      <picture><source media="(max-width: 799px)" srcset="fotos/capa-predio-p.webp"><img src="fotos/capa-predio-g.webp" loading="lazy" decoding="async" alt="Arquitetura, imagem aérea"></picture>
+      <video muted loop playsinline preload="none" tabindex="-1" data-g="videos/toca-predio-g.mp4" data-p="videos/toca-predio-p.mp4"></video>
+      <button type="button" class="tocar" aria-label="Tocar o vídeo"></button>
+      <div class="controles"><button type="button" class="som" aria-label="Ativar o som" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ondas" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="mudo" d="m16 9.5 5 5m0-5-5 5"/></svg><span>Ativar som</span></button><button type="button" class="cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="linha"></div>
     </div>
   </div>
   <ul class="fotos">
-    <li><button type="button" aria-label="Ampliar foto"><img src="fotos/foto-predio-1.webp" width="2200" height="1467" loading="lazy" decoding="async" alt="Arquitetura, foto aérea 1 de 3"></button></li>
     <li><button type="button" aria-label="Ampliar foto"><img src="fotos/foto-predio-2.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Arquitetura, foto aérea 2 de 3"></button></li>
+    <li><button type="button" aria-label="Ampliar foto"><img src="fotos/foto-predio-1.webp" width="2200" height="1467" loading="lazy" decoding="async" alt="Arquitetura, foto aérea 1 de 3"></button></li>
     <li><button type="button" aria-label="Ampliar foto"><img src="fotos/foto-predio-3.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Arquitetura, foto aérea 3 de 3"></button></li>
   </ul>
 </section>
 
 <section class="trabalho" id="trem">
-  <div class="cena">
-    <picture><source media="(max-width: 799px) and (orientation: portrait)" srcset="fotos/subida-trem-v.webp"><img src="fotos/subida-trem-h.webp" loading="lazy" decoding="async" alt="Eventos noturnos, imagem aérea"></picture>
-    <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-h="videos/previa-trem-h.mp4" data-v="videos/previa-trem-v.mp4"></video>
-    <div class="dentro">
-      <h2>Eventos noturnos</h2>
-      <div class="acoes"><button type="button" class="botao toca" data-filme="trem">Assistir ao vídeo</button></div>
+  <h2>Eventos noturnos</h2>
+  <div class="filme">
+    <canvas class="luz" width="32" height="18" aria-hidden="true"></canvas>
+    <div class="janela">
+      <picture><source media="(max-width: 799px)" srcset="fotos/capa-trem-p.webp"><img src="fotos/capa-trem-g.webp" loading="lazy" decoding="async" alt="Eventos noturnos, imagem aérea"></picture>
+      <video muted loop playsinline preload="none" tabindex="-1" data-g="videos/toca-trem-g.mp4" data-p="videos/toca-trem-p.mp4"></video>
+      <button type="button" class="tocar" aria-label="Tocar o vídeo"></button>
+      <div class="controles"><button type="button" class="som" aria-label="Ativar o som" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ondas" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="mudo" d="m16 9.5 5 5m0-5-5 5"/></svg><span>Ativar som</span></button><button type="button" class="cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="linha"></div>
     </div>
   </div>
   <ul class="fotos">
@@ -108,7 +122,7 @@
 </section>
 
 <section class="pessoa" id="treinamentos">
-  <img src="fotos/raphael-frugoli.webp" width="848" height="1264" loading="lazy" decoding="async" alt="Raphael Frugoli">
+  <div class="retrato"><img src="fotos/raphael-frugoli.webp" width="848" height="1264" loading="lazy" decoding="async" alt="Raphael Frugoli"></div>
   <div class="dentro">
     <h2>Treinamentos e capacitação</h2>
     <p>Treinamento de pilotagem de drones com Raphael Frugoli.</p>
@@ -125,15 +139,7 @@
   <small>Frugoli Aero</small>
 </section>
 </main>
-<dialog id="cinema" aria-label="Vídeo">
-  <div class="tela">
-    <button type="button" class="fechar">Fechar</button>
-    <video controls playsinline preload="none"></video>
-    <p class="girar">Gire o celular para ver em tela cheia</p>
-    <div class="fim" hidden><a class="botao cheio" href="https://wa.me/5512992297324?text=Ol%C3%A1%2C%20Raphael.%20Vi%20o%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20filmagem%20com%20drone.">Solicitar orçamento</a><button type="button" class="botao" data-proximo>Próximo vídeo</button></div>
-  </div>
-</dialog>
-<dialog id="foto" aria-label="Foto ampliada"><button type="button" class="fechar">Fechar</button><img alt=""></dialog>
+<dialog id="foto" aria-label="Foto ampliada"><button type="button" class="botao">Fechar</button><img alt=""></dialog>
 <script src="site.js"></script>
 </body>
 </html>
