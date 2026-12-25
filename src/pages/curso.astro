@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import ChamadaFinal from '../components/ChamadaFinal.astro';
-import site from '../data/site.json';
-// A página existe, mas fica fora do menu e do Google enquanto "cursoAtivo" for false em src/data/site.json.
+import { getDb } from '../lib/db';
+const site = getDb().site;
+// A página existe, mas fica fora do menu e do Google enquanto "Mostrar a página do curso" estiver desligado no painel.
 ---
 <Base title="Curso de drone" noindex={!site.cursoAtivo}>
   <section class="section"><div class="wrap prose">

@@ -1,0 +1,26 @@
+---
+// Mostra uma foto guardada na VPS, com versão pequena para o celular.
+import type { Foto } from '../lib/db';
+interface Props { foto: Foto | null; alt?: string; sizes?: string; class?: string; prioridade?: boolean }
+const { foto, alt, sizes = '100vw', class: classe, prioridade = false } = Astro.props;
+const larguraPequena = foto ? Math.min(800, foto.largura) : 0;
+---
+{foto ? (
+  <img
+    src={foto.grande}
+    srcset={`${foto.pequena} ${larguraPequena}w, ${foto.grande} ${foto.largura}w`}
+    sizes={sizes}
+    width={foto.largura}
+    height={foto.altura}
+    alt={alt ?? foto.alt ?? ''}
+    class={classe}
+    loading={prioridade ? 'eager' : 'lazy'}
+    fetchpriority={prioridade ? 'high' : undefined}
+    decoding="async"
+  />
+) : (
+  <div class:list={[classe, 'img-vazia']} aria-hidden="true"></div>
+)}
+<style>
+  .img-vazia { background: linear-gradient(135deg, var(--bg-3), #2a1d0c); width: 100%; height: 100%; min-height: 120px; }
+</style>

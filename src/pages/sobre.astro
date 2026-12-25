@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Passos from '../components/Passos.astro';
 import ChamadaFinal from '../components/ChamadaFinal.astro';
-import site from '../data/site.json';
+import { getDb } from '../lib/db';
+const site = getDb().site;
 ---
 <Base title={`Sobre ${site.piloto}, piloto de drone`} description={`${site.piloto}: mais de 10 anos pilotando drones em minas, ambientes internos e externos, e FPV.`}>
   <section class="section">
@@ -14,9 +15,9 @@ import site from '../data/site.json';
         <div class="prose">
           <p>Comecei voando em operações exigentes, como mineração, e em ambientes internos e externos, onde planejamento e segurança vêm antes da imagem bonita.</p>
           <p>Hoje uso essa experiência para filmar imóveis, eventos, indústria, turismo e marcas, e também voo FPV, para planos contínuos que atravessam o lugar.</p>
-          <p class="muted"><em>Texto provisório: troque por sua história no arquivo src/pages/sobre.astro ou peça para o Claude ajustar.</em></p>
+          <p class="muted"><em>Texto provisório: peça para o Claude trocar pela sua história.</em></p>
         </div>
-        {site.credenciais.length > 0 && (<><h2>Registros e seguro</h2><ul class="list-check">{site.credenciais.map((c: string) => <li>{c}</li>)}</ul></>)}
+        {site.credenciais.length > 0 && (<><h2>Registros e seguro</h2><ul class="list-check">{site.credenciais.map((c) => <li>{c}</li>)}</ul></>)}
       </div>
       <div class="foto-sobre card" aria-hidden="true"><span>Sua foto aqui</span></div>
     </div>

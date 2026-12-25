@@ -1,0 +1,90 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import { getDb, saveDb } from '../../lib/db';
+import { apagarMidia } from '../../lib/media';
+
+const db = getDb();
+const s = db.site;
+let salvo = Astro.url.searchParams.get('ok') === '1';
+const linhas = (v: FormDataEntryValue | null) => String(v ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
+
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  if (f.get('acao') === 'tirar-video') {
+    apagarMidia(s.heroVideo); s.heroVideo = ''; saveDb(db);
+    return Astro.redirect('/admin/configuracoes?ok=1');
+  }
+  Object.assign(s, {
+    nome: String(f.get('nome') ?? s.nome).trim(),
+    piloto: String(f.get('piloto') ?? s.piloto).trim(),
+    slogan: String(f.get('slogan') ?? '').trim(),
+    descricao: String(f.get('descricao') ?? '').trim(),
+    regiao: String(f.get('regiao') ?? '').trim(),
+    areasAtendidas: linhas(f.get('areasAtendidas')),
+    whatsapp: String(f.get('whatsapp') ?? '').replace(/\D/g, ''),
+    mensagemWhatsApp: String(f.get('mensagemWhatsApp') ?? '').trim(),
+    email: String(f.get('email') ?? '').trim(),
+    instagram: String(f.get('instagram') ?? '').replace(/^@/, '').trim(),
+    tiktok: String(f.get('tiktok') ?? '').replace(/^@/, '').trim(),
+    reelUrl: String(f.get('reelUrl') ?? '').trim(),
+    numeros: linhas(f.get('numeros')).map((l) => { const [valor, ...resto] = l.split('|'); return { valor: valor.trim(), texto: resto.join('|').trim() }; }).filter((n) => n.valor),
+    credenciais: linhas(f.get('credenciais')),
+    depoimentos: linhas(f.get('depoimentos')).map((l) => { const [texto, ...resto] = l.split('|'); return { texto: texto.trim(), nome: resto.join('|').trim() }; }).filter((d) => d.texto),
+    cursoAtivo: f.get('cursoAtivo') === 'on',
+  });
+  saveDb(db);
+  return Astro.redirect('/admin/configuracoes?ok=1');
+}
+const up = (campo: string) => `/api/admin/upload?alvo=site&campo=${campo}`;
+---
+<Admin titulo="Configurações do site">
+  <p><a href="/admin">← Voltar</a></p>
+  <h1>Textos, contatos e abertura</h1>
+  {salvo && <div class="aviso aviso--ok">Salvo. Já está no site.</div>}
+
+  <h2>Abertura da página inicial</h2>
+  <div class="caixa">
+    <label>Vídeo de fundo <span class="dica">(curto, 10 a 30 segundos, sem som; até uns 20 MB fica leve no celular)</span></label>
+    {s.heroVideo && (<><video class="previa" src={s.heroVideo} muted loop playsinline controls preload="metadata"></video>
+      <form method="post"><button class="link" name="acao" value="tirar-video" type="submit">Remover vídeo de fundo</button></form></>)}
+    <div class="envio">
+      <input type="file" accept="video/mp4,video/webm,video/*" data-upload={up('heroVideo')} aria-label="Escolher vídeo de fundo" />
+      <progress hidden max="1" value="0"></progress><p class="envio__status">Quem está com economia de dados ou pediu menos movimento vê a imagem abaixo.</p>
+    </div>
+    <label>Imagem de abertura <span class="dica">(aparece enquanto o vídeo carrega, ou no lugar dele)</span></label>
+    {s.heroImagem && <div class="fotos"><figure><img src={s.heroImagem.pequena} alt="" /></figure></div>}
+    <div class="envio">
+      <input type="file" accept="image/*" data-upload={up('heroImagem')} aria-label="Escolher imagem de abertura" />
+      <progress hidden max="1" value="0"></progress><p class="envio__status">Foto na horizontal.</p>
+    </div>
+  </div>
+
+  <form method="post">
+    <h2>Textos</h2>
+    <div class="caixa">
+      <label for="slogan">Título da página inicial</label><input id="slogan" name="slogan" type="text" value={s.slogan} />
+      <label for="descricao">Texto de apresentação</label><textarea id="descricao" name="descricao">{s.descricao}</textarea>
+      <label for="nome">Nome do site</label><input id="nome" name="nome" type="text" value={s.nome} />
+      <label for="piloto">Seu nome</label><input id="piloto" name="piloto" type="text" value={s.piloto} />
+      <label for="reelUrl">Link do reel completo <span class="dica">(YouTube ou Vimeo, opcional)</span></label><input id="reelUrl" name="reelUrl" type="url" value={s.reelUrl} />
+      <label for="numeros">Faixa de experiência <span class="dica">(uma por linha: destaque | texto)</span></label>
+      <textarea id="numeros" name="numeros">{s.numeros.map((n) => `${n.valor} | ${n.texto}`).join('\n')}</textarea>
+      <label for="credenciais">Registros e seguro <span class="dica">(um por linha, ex.: cadastro na ANAC; deixe vazio para esconder)</span></label>
+      <textarea id="credenciais" name="credenciais">{s.credenciais.join('\n')}</textarea>
+      <label for="depoimentos">Depoimentos <span class="dica">(um por linha: texto | nome e empresa; só com autorização do cliente)</span></label>
+      <textarea id="depoimentos" name="depoimentos">{s.depoimentos.map((d) => `${d.texto} | ${d.nome}`).join('\n')}</textarea>
+      <label class="check"><input type="checkbox" name="cursoAtivo" checked={s.cursoAtivo} /> Mostrar a página do curso no menu</label>
+    </div>
+    <h2>Contato e região</h2>
+    <div class="caixa">
+      <label for="whatsapp">WhatsApp <span class="dica">(com 55 e DDD, só números)</span></label><input id="whatsapp" name="whatsapp" type="text" inputmode="numeric" value={s.whatsapp} />
+      <label for="mensagemWhatsApp">Mensagem pronta do WhatsApp</label><input id="mensagemWhatsApp" name="mensagemWhatsApp" type="text" value={s.mensagemWhatsApp} />
+      <label for="email">E-mail</label><input id="email" name="email" type="email" value={s.email} />
+      <label for="instagram">Instagram <span class="dica">(sem @)</span></label><input id="instagram" name="instagram" type="text" value={s.instagram} />
+      <label for="tiktok">TikTok <span class="dica">(sem @)</span></label><input id="tiktok" name="tiktok" type="text" value={s.tiktok} />
+      <label for="regiao">Região principal</label><input id="regiao" name="regiao" type="text" value={s.regiao} />
+      <label for="areasAtendidas">Regiões atendidas <span class="dica">(uma por linha)</span></label><textarea id="areasAtendidas" name="areasAtendidas">{s.areasAtendidas.join('\n')}</textarea>
+    </div>
+    <div class="salvar"><button class="primario" type="submit">Salvar</button></div>
+  </form>
+</Admin>

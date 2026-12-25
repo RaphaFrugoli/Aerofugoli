@@ -1,20 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
-import { readFileSync } from 'node:fs';
-
-const site = JSON.parse(readFileSync(new URL('./src/data/site.json', import.meta.url), 'utf8'));
+import node from '@astrojs/node';
 
 export default defineConfig({
   site: 'https://frugoliaero.cloud',
+  output: 'server',
   trailingSlash: 'ignore',
-  integrations: [
-    sitemap({
-      filter: (page) => site.cursoAtivo || !page.includes('/curso'),
-    }),
-  ],
-  image: {
-    layout: 'constrained',
-    responsiveStyles: true,
-  },
+  // 0 = sem limite de tamanho no envio; o limite real é o espaço livre da VPS (ver src/lib/media.ts).
+  adapter: node({ mode: 'standalone', bodySizeLimit: 0 }),
+  // A checagem de origem é feita no src/middleware.ts, que funciona atrás do proxy do EasyPanel.
+  security: { checkOrigin: false },
 });

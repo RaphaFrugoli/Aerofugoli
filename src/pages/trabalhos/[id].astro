@@ -1,31 +1,26 @@
 ---
-import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import VideoFachada from '../../components/VideoFachada.astro';
 import Galeria from '../../components/Galeria.astro';
 import ChamadaFinal from '../../components/ChamadaFinal.astro';
-import { dataBR } from '../../lib/util';
+import { getDb, nomesCategorias } from '../../lib/db';
+import { dataBR, textoParaHtml } from '../../lib/util';
 
-export async function getStaticPaths() {
-  const trabalhos = await getCollection('trabalhos');
-  return trabalhos.map((t) => ({ params: { id: t.id }, props: { trabalho: t } }));
-}
-const { trabalho } = Astro.props;
-const t = trabalho.data;
-const { Content } = await render(trabalho);
-const categorias = await getCollection('categorias');
-const nomes = Object.fromEntries(categorias.map((c) => [c.id, c.data.nome]));
+const db = getDb();
+const t = db.trabalhos.find((x) => x.id === Astro.params.id);
+if (!t) return Astro.rewrite('/404');
+const nomes = nomesCategorias(db);
 const nomeCat = t.categorias.map((c) => nomes[c] ?? c).join(' · ');
 ---
-<Base title={`${t.titulo} · ${nomeCat} em ${t.cidade}`} description={t.resumo || `${nomeCat} em ${t.cidade}.`} image={t.capa.src}>
+<Base title={`${t.titulo} · ${nomeCat} em ${t.cidade}`} description={t.resumo || `${nomeCat} em ${t.cidade}.`} image={t.capa?.grande}>
   <article class="section">
     <div class="wrap">
-      <a href="/trabalhos/" class="muted voltar">← Todos os trabalhos</a>
+      <a href="/trabalhos" class="muted voltar">← Todos os trabalhos</a>
       <span class="eyebrow">{nomeCat}</span>
       {t.exemplo && <p><span class="badge-exemplo">TRABALHO DE EXEMPLO</span></p>}
       <h1>{t.titulo}</h1>
       {t.resumo && <p class="lead">{t.resumo}</p>}
-      <div class="midia"><VideoFachada url={t.video} titulo={t.titulo} capa={t.capa} capaAlt={t.capaAlt} /></div>
+      <div class="midia"><VideoFachada link={t.videoLink} arquivo={t.videoArquivo} titulo={t.titulo} capa={t.capa} /></div>
       <div class="detalhes">
         <dl class="ficha">
           {t.cliente && (<><dt>Cliente</dt><dd>{t.cliente}</dd></>)}
@@ -33,7 +28,7 @@ const nomeCat = t.categorias.map((c) => nomes[c] ?? c).join(' · ');
           <dt>Data</dt><dd>{dataBR(t.data)}</dd>
           {t.equipamento && (<><dt>Equipamento</dt><dd>{t.equipamento}</dd></>)}
         </dl>
-        <div class="prose"><Content /></div>
+        <div class="prose" set:html={textoParaHtml(t.texto)} />
       </div>
       {t.galeria.length > 0 && (<><h2 class="tit-galeria">Fotos</h2><Galeria fotos={t.galeria} titulo={t.titulo} /></>)}
     </div>

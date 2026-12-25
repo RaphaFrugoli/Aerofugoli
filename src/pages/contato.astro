@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import site from '../data/site.json';
+import { getDb } from '../lib/db';
+const site = getDb().site;
 import { whatsappLink } from '../lib/util';
 ---
 <Base title="Contato e orçamento" description={`Peça um orçamento de filmagem aérea pelo WhatsApp. Atendimento no ${site.regiao}.`}>
@@ -9,7 +10,7 @@ import { whatsappLink } from '../lib/util';
       <span class="eyebrow">Contato</span>
       <h1>Vamos conversar</h1>
       <p class="lead">O jeito mais rápido é pelo WhatsApp. Conte o tipo de trabalho, o local e a data.</p>
-      <div class="btn-row" style="margin:2rem 0"><a class="btn btn--primary" href={whatsappLink()} target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+      <div class="btn-row" style="margin:2rem 0"><a class="btn btn--primary" href={whatsappLink(site)} target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
       <ul class="contatos">
         {site.email && <li><span class="muted">E-mail</span><a href={`mailto:${site.email}`}>{site.email}</a></li>}
         {site.instagram && <li><span class="muted">Instagram</span><a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener">@{site.instagram}</a></li>}

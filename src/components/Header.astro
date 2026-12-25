@@ -1,11 +1,12 @@
 ---
-import site from '../data/site.json';
+import { getDb } from '../lib/db';
+const site = getDb().site;
 const links = [
-  { href: '/trabalhos/', label: 'Trabalhos' },
-  { href: '/servicos/', label: 'Serviços' },
-  { href: '/sobre/', label: 'Sobre' },
-  ...(site.cursoAtivo ? [{ href: '/curso/', label: 'Curso' }] : []),
-  { href: '/contato/', label: 'Contato' },
+  { href: '/trabalhos', label: 'Trabalhos' },
+  { href: '/servicos', label: 'Serviços' },
+  { href: '/sobre', label: 'Sobre' },
+  ...(site.cursoAtivo ? [{ href: '/curso', label: 'Curso' }] : []),
+  { href: '/contato', label: 'Contato' },
 ];
 const atual = Astro.url.pathname;
 ---

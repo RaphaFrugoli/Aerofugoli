@@ -1,5 +1,7 @@
 ---
 import { whatsappLink } from '../lib/util';
+import { getDb } from '../lib/db';
+const site = getDb().site;
 interface Props { titulo?: string; texto?: string; mensagem?: string; }
 const {
   titulo = 'Vamos tirar seu projeto do chão?',
@@ -11,7 +13,7 @@ const {
   <div class="wrap chamada__in">
     <h2>{titulo}</h2>
     <p class="lead">{texto}</p>
-    <div class="btn-row"><a class="btn btn--primary" href={whatsappLink(mensagem)} target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a></div>
+    <div class="btn-row"><a class="btn btn--primary" href={whatsappLink(site, mensagem)} target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a></div>
   </div>
 </section>
 <style>

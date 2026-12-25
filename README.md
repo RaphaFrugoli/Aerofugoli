@@ -1,53 +1,47 @@
 # Frugoli Aero — frugoliaero.cloud
 
 Site de portfólio de filmagem e fotografia aérea com drone e FPV de Raphael Frugoli.
-Feito em [Astro](https://astro.build), com painel [Pages CMS](https://pagescms.org) e publicado no EasyPanel da VPS.
-Custo zero: nada aqui é pago.
+Roda na VPS pelo EasyPanel. Fotos, vídeos e textos ficam guardados na própria VPS. Custo zero.
 
-## Como cadastrar um trabalho novo (sem mexer em código)
+## Painel do site: frugoliaero.cloud/admin
 
-1. Suba o vídeo no YouTube como **não listado** (ou no Vimeo) e copie o link.
-2. Entre em **app.pagescms.org** com a sua conta do GitHub e abra o repositório **Aerofugoli**.
-3. Em **Trabalhos**, clique em **Add an entry** (adicionar).
-4. Preencha título, tipo de trabalho, cidade e data, suba a foto de capa e as fotos da galeria, e cole o link do vídeo.
-5. Marque **Mostrar na página inicial** se quiser o trabalho na home.
-6. Salve. O EasyPanel monta o site de novo sozinho e, em poucos minutos, o trabalho aparece.
+- Entra com uma senha só, que você define no EasyPanel (veja abaixo).
+- Lá você cria e edita trabalhos, envia fotos e vídeos direto do celular, troca o vídeo de abertura, os textos, os contatos e as fotos dos serviços.
+- O que você salva aparece no site na hora, sem precisar implantar de novo.
+- Vídeos vão em pedaços, então arquivos grandes chegam inteiros mesmo com internet de celular. Mantenha a tela aberta até chegar a 100%.
+- A página inicial do painel mostra quanto espaço sobra na VPS e quantos minutos de vídeo ainda cabem.
 
-Fotos: exporte em JPG com lado maior de 2560 px e até uns 3 MB. Vídeos nunca entram aqui, só o link.
+### Para cadastrar um trabalho
 
-## O que ainda é exemplo
+1. Entre em frugoliaero.cloud/admin e toque em **+ Novo trabalho**.
+2. Preencha título, tipo de trabalho e cidade, e toque em **Salvar e continuar**.
+3. Na tela seguinte, escolha a **foto de capa**, as **fotos da galeria** (pode várias de uma vez) e o **vídeo**.
+4. Marque **Mostrar na página inicial** se quiser ele na home e toque em **Salvar**.
 
-- Os 3 trabalhos que começam com `exemplo-` (marcados **EXEMPLO** no site): apague pelo painel quando colocar os seus.
-- As imagens das categorias e a imagem de abertura (`public/media/hero.jpg`): troque pelas suas no painel.
-- O texto da página **Sobre** (`src/pages/sobre.astro`) e a foto do piloto.
-- A região (`Vale do Paraíba (SP)`) e as regiões atendidas, em **Configurações do site**: confirme ou corrija.
-- Registros (ANAC, DECEA) e depoimentos só aparecem quando você preencher em **Configurações do site**.
+Os 3 trabalhos marcados **EXEMPLO** podem ser apagados no fim da tela de cada um.
 
-## Publicar no EasyPanel (uma vez só)
+## Configuração no EasyPanel (uma vez só)
 
-1. No EasyPanel, crie um projeto (ex.: `portfolio`) e dentro dele um serviço **App**.
-2. **Source:** GitHub → repositório `RaphaFrugoli/Aerofugoli`, ramo `main`, caminho `/`. Como o repositório é público, não precisa de token.
-3. **Build:** escolha **Dockerfile** (o arquivo já está na raiz).
-4. Clique em **Deploy** e espere a montagem terminar.
-5. Ligue o **Auto Deploy**, para cada mudança no GitHub publicar sozinha.
-6. **Domains:** adicione `frugoliaero.cloud` e `www.frugoliaero.cloud`, com porta **80**.
+1. **Senha do painel:** no serviço do site, abra **Ambiente** e adicione a linha `ADMIN_PASSWORD=` seguida da senha que quiser (pelo menos 8 caracteres). Salve.
+2. **Pasta das fotos e vídeos:** abra **Armazenamento** (Mounts), adicione um **Volume** com o caminho de montagem `/data`. Salve. Sem isso, o que você enviar some quando o site for implantado de novo; o painel mostra um aviso vermelho enquanto faltar.
+3. **Implantar:** clique em **Implantar**. O domínio continua na porta **80**.
 
-## Ligar o domínio na Hostinger
+Para trocar a senha depois, mude o `ADMIN_PASSWORD` e implante de novo; quem estava logado é desconectado.
 
-1. hPanel → **Domínios** → **Gerenciar** ao lado de frugoliaero.cloud → **DNS / Nameservers**.
-2. Apague os registros A, AAAA ou CNAME com nome `@`, `www` ou `cloudflare-resolve-to`.
-3. Crie um registro **A** com nome `@` apontando para o IP da VPS, e outro **A** com nome `www` para o mesmo IP.
-4. Espere até 24 horas. Com as portas 80 e 443 liberadas na VPS, o EasyPanel ativa o cadeado (HTTPS).
+## Espaço
+
+Tudo fica no disco da VPS. Uma conta aproximada: 1 minuto de vídeo em 1080p ocupa uns 130 MB, e em 4K uns 375 MB. Exportar em 1080p economiza bastante. O painel sempre deixa 500 MB livres e recusa um envio que não caiba.
 
 ## Para quem programa
 
 ```bash
 npm install
-npm run dev      # site em http://localhost:4321
-npm run build    # gera a pasta dist
+ADMIN_PASSWORD=teste12345 DATA_DIR=./data npm run dev   # http://localhost:4321
+npm run build && ADMIN_PASSWORD=... DATA_DIR=./data PORT=4321 npm start
 ```
 
-- Conteúdo: `src/content/trabalhos` e `src/content/categorias` (campos em `src/content.config.ts`).
-- Configurações: `src/data/site.json`.
-- Painel: `.pages.yml`. Publicação: `Dockerfile` + `nginx.conf`.
+- Astro 7 em modo servidor com `@astrojs/node`.
+- Dados: `DATA_DIR/db.json` (textos e trabalhos) e `DATA_DIR/media` (fotos em WEBP, vídeos como foram enviados). Na primeira vez, copia o conteúdo de `seed/`.
+- Painel: `src/pages/admin/*`, envio em pedaços de 8 MB em `src/pages/api/admin/upload.ts` (cada pedaço termina antes do limite de 60 s do proxy).
+- Fotos e vídeos são entregues por `src/pages/media/[...caminho].ts`, com suporte a avançar o vídeo.
 - Pesquisa e referências: `docs/pesquisa.md`.

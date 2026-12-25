@@ -1,0 +1,53 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+import { getDb, saveDb } from '../../../lib/db';
+
+const db = getDb();
+const c = db.categorias.find((x) => x.id === Astro.params.id);
+if (!c) return Astro.redirect('/admin/categoria');
+const salvo = Astro.url.searchParams.get('ok') === '1';
+const linhas = (v: FormDataEntryValue | null) => String(v ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
+
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  Object.assign(c, {
+    nome: String(f.get('nome') ?? c.nome).trim() || c.nome,
+    chamada: String(f.get('chamada') ?? '').trim(),
+    descricao: String(f.get('descricao') ?? '').trim(),
+    paraQuem: linhas(f.get('paraQuem')),
+    entregas: linhas(f.get('entregas')),
+    perguntas: linhas(f.get('perguntas')).map((l) => { const [pergunta, ...r] = l.split('|'); return { pergunta: pergunta.trim(), resposta: r.join('|').trim() }; }).filter((p) => p.pergunta && p.resposta),
+    mensagemWhatsApp: String(f.get('mensagemWhatsApp') ?? '').trim(),
+    ordem: Number(f.get('ordem') ?? c.ordem) || 0,
+  });
+  saveDb(db);
+  return Astro.redirect(`/admin/categoria/${c.id}?ok=1`);
+}
+---
+<Admin titulo={c.nome}>
+  <p><a href="/admin/categoria">← Voltar</a></p>
+  <h1>{c.nome}</h1>
+  {salvo && <div class="aviso aviso--ok">Salvo. Já está no site.</div>}
+  <p><a href={`/servicos/${c.id}`} target="_blank" rel="noopener">Ver esta página no site ↗</a></p>
+  <div class="caixa">
+    <label>Foto</label>
+    {c.foto && <div class="fotos"><figure><img src={c.foto.pequena} alt="" /></figure></div>}
+    <div class="envio">
+      <input type="file" accept="image/*" data-upload={`/api/admin/upload?alvo=categoria&id=${c.id}&campo=foto`} aria-label="Escolher foto do serviço" />
+      <progress hidden max="1" value="0"></progress><p class="envio__status">Foto na horizontal.</p>
+    </div>
+  </div>
+  <form method="post">
+    <div class="caixa">
+      <label for="nome">Nome</label><input id="nome" name="nome" type="text" value={c.nome} />
+      <label for="chamada">Frase de chamada</label><input id="chamada" name="chamada" type="text" value={c.chamada} />
+      <label for="descricao">Descrição</label><textarea id="descricao" name="descricao">{c.descricao}</textarea>
+      <label for="paraQuem">Para quem é <span class="dica">(um por linha)</span></label><textarea id="paraQuem" name="paraQuem">{c.paraQuem.join('\n')}</textarea>
+      <label for="entregas">O que o cliente recebe <span class="dica">(um por linha)</span></label><textarea id="entregas" name="entregas">{c.entregas.join('\n')}</textarea>
+      <label for="perguntas">Perguntas frequentes <span class="dica">(uma por linha: pergunta | resposta)</span></label><textarea id="perguntas" name="perguntas">{c.perguntas.map((p) => `${p.pergunta} | ${p.resposta}`).join('\n')}</textarea>
+      <label for="mensagemWhatsApp">Mensagem pronta do WhatsApp</label><input id="mensagemWhatsApp" name="mensagemWhatsApp" type="text" value={c.mensagemWhatsApp} />
+      <label for="ordem">Ordem</label><input id="ordem" name="ordem" type="number" value={c.ordem} />
+    </div>
+    <div class="salvar"><button class="primario" type="submit">Salvar</button></div>
+  </form>
+</Admin>

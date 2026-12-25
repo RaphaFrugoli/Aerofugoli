@@ -1,5 +1,6 @@
 ---
-import site from '../data/site.json';
+import { getDb } from '../lib/db';
+const site = getDb().site;
 import { whatsappLink } from '../lib/util';
 const ano = new Date().getFullYear();
 ---
@@ -10,7 +11,7 @@ const ano = new Date().getFullYear();
       <p class="muted">{site.slogan}. Atendimento: {site.regiao} e região.</p>
     </div>
     <ul>
-      <li><a href={whatsappLink()} rel="noopener" target="_blank">WhatsApp</a></li>
+      <li><a href={whatsappLink(site)} rel="noopener" target="_blank">WhatsApp</a></li>
       {site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
       {site.instagram && <li><a href={`https://www.instagram.com/${site.instagram}/`} rel="noopener" target="_blank">Instagram @{site.instagram}</a></li>}
       {site.tiktok && <li><a href={`https://www.tiktok.com/@${site.tiktok}`} rel="noopener" target="_blank">TikTok @{site.tiktok}</a></li>}

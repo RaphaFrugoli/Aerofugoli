@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import site from '../data/site.json';
+import { getDb } from '../lib/db';
+const site = getDb().site;
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFlutuante from '../components/WhatsAppFlutuante.astro';
@@ -44,7 +45,7 @@ const jsonLd = {
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0b0b0c" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content={site.nome} />

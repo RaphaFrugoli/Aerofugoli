@@ -1,0 +1,375 @@
+{
+  "versao": 1,
+  "site": {
+    "nome": "Frugoli Aero",
+    "piloto": "Raphael Frugoli",
+    "slogan": "Filmagem e fotografia aérea com drone e FPV",
+    "descricao": "Imagens aéreas para imóveis, eventos, indústria e marcas. Mais de 10 anos voando em minas, ambientes internos e externos, agora também com FPV.",
+    "regiao": "Vale do Paraíba (SP)",
+    "areasAtendidas": [
+      "Vale do Paraíba",
+      "Serra da Mantiqueira",
+      "Estado de São Paulo"
+    ],
+    "whatsapp": "5512992297324",
+    "mensagemWhatsApp": "Olá, Raphael! Vi seu site e quero um orçamento de filmagem aérea.",
+    "email": "rapha.fr.ch@gmail.com",
+    "instagram": "frugoliphoto",
+    "tiktok": "canal_fpv",
+    "heroImagem": {
+      "grande": "/media/fotos/hero-g.webp",
+      "pequena": "/media/fotos/hero-p.webp",
+      "largura": 1920,
+      "altura": 1080,
+      "alt": ""
+    },
+    "reelUrl": "",
+    "numeros": [
+      {
+        "valor": "10+",
+        "texto": "anos pilotando drones"
+      },
+      {
+        "valor": "Minas",
+        "texto": "operações em mineração e indústria"
+      },
+      {
+        "valor": "Dentro e fora",
+        "texto": "voos em ambientes internos e externos"
+      },
+      {
+        "valor": "FPV",
+        "texto": "planos contínuos e imersivos"
+      }
+    ],
+    "credenciais": [],
+    "clientes": [],
+    "depoimentos": [],
+    "cursoAtivo": false,
+    "heroVideo": ""
+  },
+  "categorias": [
+    {
+      "id": "imoveis",
+      "nome": "Imóveis e arquitetura",
+      "chamada": "Mostre o imóvel inteiro, o terreno e a vizinhança em poucos segundos.",
+      "descricao": "Vídeos e fotos aéreas para venda e locação de casas, condomínios, loteamentos e empreendimentos. Do alto, o cliente entende o tamanho do terreno, a vista e o que há por perto.",
+      "foto": {
+        "grande": "/media/fotos/imoveis-g.webp",
+        "pequena": "/media/fotos/imoveis-p.webp",
+        "largura": 1920,
+        "altura": 1080,
+        "alt": ""
+      },
+      "paraQuem": [
+        "Imobiliárias e corretores",
+        "Construtoras e incorporadoras",
+        "Arquitetos e proprietários"
+      ],
+      "entregas": [
+        "Vídeo editado na horizontal para o site e na vertical para Reels",
+        "Fotos aéreas tratadas em alta resolução",
+        "Voo FPV por dentro do imóvel, quando fizer sentido"
+      ],
+      "perguntas": [
+        {
+          "pergunta": "Quanto tempo leva para receber?",
+          "resposta": "O prazo é combinado no orçamento, conforme o tamanho do projeto e a edição."
+        },
+        {
+          "pergunta": "Dá para filmar por dentro da casa?",
+          "resposta": "Sim, com drone FPV pequeno e protegido, próprio para ambientes internos."
+        }
+      ],
+      "mensagemWhatsApp": "Olá, Raphael! Quero um orçamento de filmagem aérea para imóvel.",
+      "ordem": 1
+    },
+    {
+      "id": "eventos",
+      "nome": "Eventos e casamentos",
+      "chamada": "O evento visto de cima, com o tamanho e a emoção que ele teve.",
+      "descricao": "Imagens aéreas para casamentos, festas, shows, feiras e eventos corporativos, sempre com planejamento de voo e segurança para os convidados.",
+      "foto": {
+        "grande": "/media/fotos/eventos-g.webp",
+        "pequena": "/media/fotos/eventos-p.webp",
+        "largura": 1920,
+        "altura": 1080,
+        "alt": ""
+      },
+      "paraQuem": [
+        "Noivos e cerimonialistas",
+        "Produtoras e agências de eventos",
+        "Empresas e organizadores de feiras"
+      ],
+      "entregas": [
+        "Trechos aéreos para o filme do evento",
+        "Vídeo curto para redes sociais",
+        "Fotos aéreas do local e do público"
+      ],
+      "perguntas": [
+        {
+          "pergunta": "Vocês voam perto das pessoas?",
+          "resposta": "O voo é planejado para manter distância segura do público, seguindo as regras de voo de drones."
+        },
+        {
+          "pergunta": "Trabalham junto com outra produtora?",
+          "resposta": "Sim, as imagens aéreas podem ser entregues para a equipe que faz o filme do evento."
+        }
+      ],
+      "mensagemWhatsApp": "Olá, Raphael! Quero um orçamento de filmagem aérea para um evento.",
+      "ordem": 2
+    },
+    {
+      "id": "mineracao-industrial",
+      "nome": "Mineração e industrial",
+      "chamada": "Acompanhamento de obra, inspeção visual e imagens institucionais com quem já voa em mina.",
+      "descricao": "Mais de 10 anos de experiência em operações de mineração e áreas industriais. Imagens para relatórios, acompanhamento de obra, comunicação interna e vídeos institucionais.",
+      "foto": {
+        "grande": "/media/fotos/mineracao-industrial-g.webp",
+        "pequena": "/media/fotos/mineracao-industrial-p.webp",
+        "largura": 1920,
+        "altura": 1080,
+        "alt": ""
+      },
+      "paraQuem": [
+        "Mineradoras e pedreiras",
+        "Indústrias e construtoras",
+        "Equipes de segurança, engenharia e comunicação"
+      ],
+      "entregas": [
+        "Vídeo institucional e de acompanhamento de obra",
+        "Fotos aéreas periódicas do mesmo ponto para comparar a evolução",
+        "Imagens de inspeção visual de estruturas"
+      ],
+      "perguntas": [
+        {
+          "pergunta": "Têm experiência com as regras de segurança de mina?",
+          "resposta": "Sim, os voos seguem as regras de segurança do local e são combinados com a equipe responsável."
+        },
+        {
+          "pergunta": "Dá para fazer visitas periódicas?",
+          "resposta": "Sim, com voos programados para acompanhar a evolução da obra ou da área."
+        }
+      ],
+      "mensagemWhatsApp": "Olá, Raphael! Quero um orçamento de imagens aéreas para mineração ou indústria.",
+      "ordem": 3
+    },
+    {
+      "id": "fpv",
+      "nome": "FPV",
+      "chamada": "Um plano contínuo que atravessa o lugar, como se a pessoa estivesse voando por dentro.",
+      "descricao": "Voos com drone FPV para mostrar lojas, fábricas, hotéis, academias e eventos em um único trajeto, por dentro e por fora, com muita energia.",
+      "foto": {
+        "grande": "/media/fotos/fpv-g.webp",
+        "pequena": "/media/fotos/fpv-p.webp",
+        "largura": 1920,
+        "altura": 1080,
+        "alt": ""
+      },
+      "paraQuem": [
+        "Lojas, restaurantes e hotéis",
+        "Fábricas e empresas que querem mostrar a estrutura",
+        "Marcas e eventos que querem um vídeo diferente"
+      ],
+      "entregas": [
+        "Vídeo em plano contínuo, horizontal e vertical",
+        "Planejamento do trajeto antes do voo",
+        "Versão curta para anúncios e redes sociais"
+      ],
+      "perguntas": [
+        {
+          "pergunta": "É seguro voar FPV dentro de um lugar com pessoas?",
+          "resposta": "Usamos drone pequeno com proteção nas hélices e o trajeto é ensaiado antes, com as pessoas avisadas."
+        },
+        {
+          "pergunta": "O vídeo é feito de uma vez só?",
+          "resposta": "A ideia é um plano contínuo, mas podem ser feitas várias tentativas até sair do jeito certo."
+        }
+      ],
+      "mensagemWhatsApp": "Olá, Raphael! Quero um orçamento de vídeo FPV.",
+      "ordem": 4
+    },
+    {
+      "id": "turismo",
+      "nome": "Turismo e paisagem",
+      "chamada": "Imagens que fazem a pessoa querer estar lá.",
+      "descricao": "Filmagem e fotografia aérea de paisagens, pousadas, cidades e pontos turísticos, para divulgação, campanhas e bancos de imagens.",
+      "foto": {
+        "grande": "/media/fotos/turismo-g.webp",
+        "pequena": "/media/fotos/turismo-p.webp",
+        "largura": 1920,
+        "altura": 1080,
+        "alt": ""
+      },
+      "paraQuem": [
+        "Pousadas, hotéis e parques",
+        "Prefeituras e secretarias de turismo",
+        "Agências de viagem e criadores de conteúdo"
+      ],
+      "entregas": [
+        "Vídeo de divulgação com trilha",
+        "Fotos aéreas tratadas",
+        "Imagens brutas para a sua equipe editar"
+      ],
+      "perguntas": [
+        {
+          "pergunta": "E se o tempo estiver ruim no dia?",
+          "resposta": "O voo é remarcado para outro dia, porque chuva e vento forte impedem o voo com segurança."
+        },
+        {
+          "pergunta": "Atendem fora da região?",
+          "resposta": "Sim, com o deslocamento combinado no orçamento."
+        }
+      ],
+      "mensagemWhatsApp": "Olá, Raphael! Quero um orçamento de imagens aéreas para turismo.",
+      "ordem": 5
+    },
+    {
+      "id": "publicidade",
+      "nome": "Publicidade e marcas",
+      "chamada": "Planos aéreos e FPV para comerciais, campanhas e conteúdo de marca.",
+      "descricao": "Imagens aéreas para agências, produtoras e marcas, integradas ao roteiro da campanha, com entrega nos formatos que o projeto pedir.",
+      "foto": {
+        "grande": "/media/fotos/publicidade-g.webp",
+        "pequena": "/media/fotos/publicidade-p.webp",
+        "largura": 1920,
+        "altura": 1080,
+        "alt": ""
+      },
+      "paraQuem": [
+        "Agências de publicidade",
+        "Produtoras de vídeo",
+        "Marcas e criadores de conteúdo"
+      ],
+      "entregas": [
+        "Planos aéreos e FPV conforme o roteiro",
+        "Arquivos brutos ou editados",
+        "Formatos horizontal, vertical e quadrado"
+      ],
+      "perguntas": [
+        {
+          "pergunta": "Vocês seguem o roteiro da agência?",
+          "resposta": "Sim, o voo é planejado a partir do roteiro e das referências do projeto."
+        },
+        {
+          "pergunta": "Entregam arquivo bruto?",
+          "resposta": "Sim, quando a edição for feita pela sua equipe."
+        }
+      ],
+      "mensagemWhatsApp": "Olá, Raphael! Quero um orçamento de imagens aéreas para publicidade.",
+      "ordem": 6
+    }
+  ],
+  "trabalhos": [
+    {
+      "id": "exemplo-acompanhamento-pedreira",
+      "titulo": "EXEMPLO: Acompanhamento de pedreira",
+      "resumo": "Fotos aéreas do mesmo ponto, mês a mês, para acompanhar a evolução da área.",
+      "categorias": [
+        "mineracao-industrial"
+      ],
+      "cliente": "Mineradora (exemplo)",
+      "cidade": "Vale do Paraíba",
+      "data": "2026-09-01",
+      "capa": {
+        "grande": "/media/fotos/exemplo-pedreira-capa-g.webp",
+        "pequena": "/media/fotos/exemplo-pedreira-capa-p.webp",
+        "largura": 1920,
+        "altura": 1080,
+        "alt": "Vista aérea de uma pedreira (imagem de exemplo)"
+      },
+      "galeria": [
+        {
+          "grande": "/media/fotos/exemplo-pedreira-1-g.webp",
+          "pequena": "/media/fotos/exemplo-pedreira-1-p.webp",
+          "largura": 1920,
+          "altura": 1080,
+          "alt": ""
+        }
+      ],
+      "videoLink": "",
+      "videoArquivo": "",
+      "equipamento": "Drone com câmera 4K",
+      "destaque": true,
+      "ordem": 2,
+      "exemplo": true,
+      "texto": "**Este é um trabalho de exemplo.** Troque pelo seu pelo painel, ou apague esta ficha.\n\n**Desafio:** registrar a evolução da área sempre do mesmo ângulo, seguindo as regras de segurança do local.\n\n**Solução:** voos programados no mesmo trajeto, combinados com a equipe de segurança.\n\n**Resultado:** uma série de fotos para relatório e um vídeo institucional curto."
+    },
+    {
+      "id": "exemplo-casa-na-serra",
+      "titulo": "EXEMPLO: Casa na serra",
+      "resumo": "Vídeo e fotos aéreas para a venda de uma casa com vista para a montanha.",
+      "categorias": [
+        "imoveis"
+      ],
+      "cliente": "Imobiliária (exemplo)",
+      "cidade": "Serra da Mantiqueira",
+      "data": "2026-10-10",
+      "capa": {
+        "grande": "/media/fotos/exemplo-casa-serra-capa-g.webp",
+        "pequena": "/media/fotos/exemplo-casa-serra-capa-p.webp",
+        "largura": 1920,
+        "altura": 1080,
+        "alt": "Vista aérea de uma casa na serra ao entardecer (imagem de exemplo)"
+      },
+      "galeria": [
+        {
+          "grande": "/media/fotos/exemplo-casa-serra-1-g.webp",
+          "pequena": "/media/fotos/exemplo-casa-serra-1-p.webp",
+          "largura": 1920,
+          "altura": 1080,
+          "alt": ""
+        },
+        {
+          "grande": "/media/fotos/exemplo-casa-serra-2-g.webp",
+          "pequena": "/media/fotos/exemplo-casa-serra-2-p.webp",
+          "largura": 1920,
+          "altura": 1080,
+          "alt": ""
+        }
+      ],
+      "videoLink": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "videoArquivo": "",
+      "equipamento": "Drone com câmera 4K",
+      "destaque": true,
+      "ordem": 1,
+      "exemplo": true,
+      "texto": "**Este é um trabalho de exemplo.** Troque pelo seu pelo painel, ou apague esta ficha.\n\n**Desafio:** mostrar o tamanho do terreno e a vista sem que o vídeo ficasse longo.\n\n**Solução:** um voo de aproximação lento ao entardecer, seguido de um giro em volta da casa.\n\n**Resultado:** um vídeo de 45 segundos para o anúncio e uma versão vertical para Reels."
+    },
+    {
+      "id": "exemplo-fpv-loja",
+      "titulo": "EXEMPLO: Voo FPV por dentro da loja",
+      "resumo": "Plano contínuo que entra pela fachada e percorre a loja inteira.",
+      "categorias": [
+        "fpv",
+        "publicidade"
+      ],
+      "cliente": "Loja (exemplo)",
+      "cidade": "Vale do Paraíba",
+      "data": "2026-11-20",
+      "capa": {
+        "grande": "/media/fotos/exemplo-fpv-loja-capa-g.webp",
+        "pequena": "/media/fotos/exemplo-fpv-loja-capa-p.webp",
+        "largura": 1920,
+        "altura": 1080,
+        "alt": "Interior de uma loja visto por um drone FPV (imagem de exemplo)"
+      },
+      "galeria": [
+        {
+          "grande": "/media/fotos/exemplo-fpv-loja-1-g.webp",
+          "pequena": "/media/fotos/exemplo-fpv-loja-1-p.webp",
+          "largura": 1920,
+          "altura": 1080,
+          "alt": ""
+        }
+      ],
+      "videoLink": "https://vimeo.com/76979871",
+      "videoArquivo": "",
+      "equipamento": "Drone FPV com hélices protegidas",
+      "destaque": true,
+      "ordem": 3,
+      "exemplo": true,
+      "texto": "**Este é um trabalho de exemplo.** Troque pelo seu pelo painel, ou apague esta ficha.\n\n**Desafio:** mostrar a loja toda em um único vídeo, sem cortes.\n\n**Solução:** trajeto ensaiado antes, com drone pequeno e protegido, fora do horário de movimento.\n\n**Resultado:** um vídeo de 60 segundos para anúncio e para o Instagram."
+    }
+  ]
+}

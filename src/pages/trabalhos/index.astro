@@ -1,14 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CartaoTrabalho from '../../components/CartaoTrabalho.astro';
 import ChamadaFinal from '../../components/ChamadaFinal.astro';
 
-const categorias = (await getCollection('categorias')).sort((a, b) => a.data.ordem - b.data.ordem);
-const nomes = Object.fromEntries(categorias.map((c) => [c.id, c.data.nome]));
-const trabalhos = (await getCollection('trabalhos')).sort(
-  (a, b) => a.data.ordem - b.data.ordem || b.data.data.getTime() - a.data.data.getTime(),
-);
+import { getDb, ordenarTrabalhos, nomesCategorias } from '../../lib/db';
+const db = getDb();
+const categorias = [...db.categorias].sort((a, b) => a.ordem - b.ordem);
+const nomes = nomesCategorias(db);
+const trabalhos = ordenarTrabalhos(db.trabalhos);
 ---
 <Base title="Trabalhos de filmagem aérea e FPV" description="Portfólio de filmagem e fotografia aérea com drone e FPV: imóveis, eventos, mineração, turismo e publicidade.">
   <section class="section">
@@ -18,7 +17,7 @@ const trabalhos = (await getCollection('trabalhos')).sort(
       <p class="lead">Escolha um tipo de trabalho para filtrar.</p>
       <div class="filtros" role="group" aria-label="Filtrar por tipo">
         <button type="button" class="filtro" aria-pressed="true" data-filtro="todos">Todos</button>
-        {categorias.map((c) => <button type="button" class="filtro" aria-pressed="false" data-filtro={c.id}>{c.data.nome}</button>)}
+        {categorias.map((c) => <button type="button" class="filtro" aria-pressed="false" data-filtro={c.id}>{c.nome}</button>)}
       </div>
       <div class="grid grid--3 lista">
         {trabalhos.map((t) => <CartaoTrabalho trabalho={t} nomes={nomes} />)}
