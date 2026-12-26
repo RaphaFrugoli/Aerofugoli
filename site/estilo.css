@@ -26,11 +26,11 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 @media (hover: hover) { .botao:hover { transform: scale(1.03); } .botao.cheio:hover { background: #ffbf63; } }
 
 /* Topo: flutua sobre o vídeo e escurece quando a página anda. */
-.topo { position: fixed; inset: 0 0 auto; z-index: 10; min-height: 72px; padding: 10px var(--margem); display: flex; align-items: center; gap: 30px; }
+.topo { position: fixed; inset: 0 0 auto; z-index: 10; min-height: 72px; padding: 10px var(--margem); display: flex; align-items: center; gap: 12px; }
 .topo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(0 0 0 / .72); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); opacity: 0; transition: opacity .35s; }
 .topo.andou::before { opacity: 1; }
-.marca { margin-right: auto; font-weight: 700; font-stretch: 110%; font-size: 19px; line-height: 1.15; letter-spacing: -.01em; }
-.marca span { display: block; font-weight: 500; font-stretch: 100%; font-size: 14px; letter-spacing: 0; }
+.marca { margin-right: auto; min-height: 46px; display: flex; align-items: center; }
+.marca img { width: clamp(136px, 45vw, 196px); height: auto; }
 .topo nav { display: none; }
 .topo .botao { min-height: 46px; padding: 6px 20px; }
 
@@ -91,7 +91,9 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 .contato dl { display: grid; gap: 22px; }
 .contato dt { color: var(--laranja); font-weight: 600; font-size: 16px; }
 .contato dd a { font-size: clamp(24px, 3vw, 46px); font-weight: 660; letter-spacing: -.016em; overflow-wrap: anywhere; display: inline-block; padding-block: 4px; }
-.contato small { font-size: 15px; color: var(--cinza); }
+.assinatura { display: grid; gap: 16px; padding-top: clamp(24px, 4vw, 60px); }
+.assinatura img { width: min(100%, 420px); height: auto; }
+.assinatura p { font-size: 16px; color: var(--cinza); }
 
 dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #fff; }
 dialog::backdrop { background: #000; }
@@ -106,7 +108,7 @@ dialog .botao { position: absolute; top: 14px; right: 14px; z-index: 2; min-heig
   .luz { inset: -34% -12%; width: 124%; height: 168%; filter: blur(44px) saturate(1.6); }
 }
 @media (min-width: 800px) {
-  .topo { min-height: 84px; }
+  .topo { min-height: 84px; gap: 30px; }
   .topo nav { display: flex; gap: 32px; font-weight: 560; font-size: 17px; }
   .topo nav a { min-height: 44px; display: flex; align-items: center; transition: color .2s; }
   .topo nav a:hover { color: var(--laranja); }
@@ -118,6 +120,7 @@ dialog .botao { position: absolute; top: 14px; right: 14px; z-index: 2; min-heig
   .pessoa img { height: 100%; object-fit: cover; object-position: 50% 30%; }
   .pessoa .dentro { padding-left: clamp(48px, 6vw, 110px); padding-bottom: 40px; }
   .contato { grid-template-columns: 1fr 1fr; padding-top: clamp(100px, 11vw, 200px); }
-  .contato small { grid-column: 1 / -1; }
+  .contato .assinatura { grid-column: 1 / -1; }
+  .marca img { width: 230px; }
 }
 @media (prefers-reduced-motion: reduce) { .filme { --p: 1 !important; } .luz { display: none; } * { transition: none !important; } }
